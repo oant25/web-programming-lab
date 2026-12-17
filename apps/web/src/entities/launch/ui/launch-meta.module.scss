@@ -1,0 +1,16 @@
+@use '@/shared/styles';
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.8rem;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+.status {
+  @include styles.surface(0.5rem);
+  padding: 0.1rem 0.55rem;
+  color: var(--color-text);
+}

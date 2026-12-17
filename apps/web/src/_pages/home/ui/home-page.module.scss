@@ -1,0 +1,50 @@
+@use '@/shared/styles';
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: center;
+  gap: clamp(1.5rem, 6vw, 4rem);
+  min-block-size: 30rem;
+
+  h1 span {
+    color: var(--color-accent);
+  }
+
+  p {
+    max-inline-size: 34rem;
+    margin-block: 0 1.5rem;
+    color: var(--color-muted);
+    font-size: 1.125rem;
+  }
+
+  @include styles.below(md) {
+    grid-template-columns: minmax(0, 1fr);
+    min-block-size: auto;
+  }
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
+.link {
+  display: inline-block;
+  padding: 0.65rem 1rem;
+  text-decoration: none;
+  @include styles.accent-button;
+}
+
+.image {
+  inline-size: 100%;
+  max-inline-size: 25rem;
+  block-size: auto;
+  justify-self: center;
+
+  @include styles.below(md) {
+    max-inline-size: 17rem;
+  }
+}

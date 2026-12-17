@@ -1,0 +1,71 @@
+@use '@/shared/styles';
+
+.navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-block-end: 1.5rem;
+
+  a {
+    text-underline-offset: 0.2em;
+  }
+}
+
+.cards {
+  display: grid;
+  gap: 1rem;
+}
+
+.card {
+  @include styles.surface;
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  align-items: center;
+  gap: 1.5rem;
+  padding: clamp(1rem, 4vw, 2rem);
+  scroll-margin-block-start: 1rem;
+
+  &:target {
+    border-color: var(--color-accent);
+  }
+
+  h2 {
+    margin-block: 0 0.5rem;
+    font-size: 1.75rem;
+  }
+
+  p,
+  ul {
+    margin-block: 0 0.75rem;
+  }
+
+  ul {
+    padding-inline-start: 1.25rem;
+  }
+
+  summary {
+    color: var(--color-accent);
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  details p {
+    margin: 0.5rem 0 0;
+  }
+
+  @include styles.below(sm) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+}
+
+.image {
+  inline-size: 100%;
+  max-inline-size: 10rem;
+  block-size: auto;
+
+  @include styles.below(sm) {
+    max-inline-size: 8rem;
+  }
+}

@@ -1,0 +1,43 @@
+@use '@/shared/styles';
+
+.back {
+  display: inline-block;
+  margin-block-end: 1.25rem;
+  text-underline-offset: 0.2em;
+}
+
+.mission {
+  overflow-wrap: anywhere;
+}
+
+.description {
+  max-inline-size: 62ch;
+  margin-block: 1.5rem;
+  white-space: pre-wrap;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+  margin: 0;
+
+  > div {
+    @include styles.surface;
+    padding: 1rem;
+  }
+
+  dt {
+    margin-block-end: 0.25rem;
+    color: var(--color-muted);
+  }
+
+  dd {
+    margin: 0;
+  }
+}
+
+.location {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}

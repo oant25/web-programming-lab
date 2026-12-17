@@ -1,0 +1,23 @@
+@mixin container($max-inline-size) {
+  inline-size: min(100% - 2.5rem, $max-inline-size);
+  margin-inline: auto;
+}
+
+@mixin surface($radius: 1rem) {
+  border: 1px solid var(--color-border);
+  border-radius: $radius;
+  background: var(--color-card);
+}
+
+@mixin accent-button($radius: 0.5rem, $hover: ':hover') {
+  border: 1px solid var(--color-accent);
+  border-radius: $radius;
+  color: var(--color-bg);
+  background: var(--color-accent);
+  font-weight: 650;
+
+  &#{$hover} {
+    color: var(--color-accent);
+    background: transparent;
+  }
+}

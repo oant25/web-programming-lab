@@ -1,0 +1,100 @@
+@use '@/shared/styles';
+
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-block-end: 1.25rem;
+}
+
+.title {
+  font-size: clamp(2rem, 5vw, 3rem);
+
+  .heading & {
+    margin: 0;
+  }
+}
+
+.create,
+.edit {
+  display: inline-block;
+  border: 1px solid var(--color-accent);
+  border-radius: 0.5rem;
+  padding: 0.45rem 0.75rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.create {
+  @include styles.accent-button;
+}
+
+.edit {
+  border-color: var(--color-border);
+
+  &:hover {
+    border-color: var(--color-accent);
+  }
+}
+
+.records {
+  @include styles.surface(0.75rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.record {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  padding: 1rem 1.25rem;
+
+  & + & {
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  @include styles.below(xs) {
+    flex-direction: column;
+    align-items: start;
+  }
+}
+
+.recordBody {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+
+  h2 {
+    margin: 0 0 0.25rem;
+    font-size: 1.15rem;
+  }
+}
+
+.summary {
+  display: grid;
+  gap: 0.35rem;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.editor {
+  max-inline-size: 48rem;
+}
+
+.back {
+  display: inline-block;
+  margin-block-end: 1rem;
+  text-underline-offset: 0.2em;
+}
+
+.saved {
+  border: 1px solid styles.$color-success-border;
+  border-radius: 0.5rem;
+  margin-block: 0 1rem;
+  padding: 0.5rem 0.75rem;
+  color: styles.$color-success-text;
+  background: styles.$color-success-bg;
+}

@@ -1,0 +1,73 @@
+@use '@/shared/styles';
+
+.form {
+  @include styles.surface(0.8rem);
+  display: grid;
+  gap: 1.25rem;
+  max-inline-size: 46rem;
+  padding: clamp(1rem, 3vw, 2rem);
+}
+
+.fields {
+  display: grid;
+  gap: 1rem;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.field {
+  display: grid;
+  gap: 0.3rem;
+  min-inline-size: 0;
+
+  label {
+    font-weight: 600;
+  }
+
+  input,
+  select,
+  textarea {
+    inline-size: 100%;
+    min-inline-size: 0;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.45rem;
+    color: var(--color-text);
+    background: var(--color-bg);
+    font: inherit;
+  }
+
+  textarea {
+    resize: block;
+  }
+
+  [aria-invalid='true'] {
+    border-color: styles.$color-danger-border;
+  }
+}
+
+.error {
+  margin: 0;
+  color: styles.$color-danger-text;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+
+  button {
+    padding: 0.55rem 0.9rem;
+    font: inherit;
+    cursor: pointer;
+    @include styles.accent-button(0.45rem, ':hover:not(:disabled)');
+
+    &:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+  }
+}

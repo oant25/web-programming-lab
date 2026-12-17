@@ -1,0 +1,20 @@
+@use 'sass:map';
+
+$breakpoints: (
+  xs: 34rem,
+  sm: 35rem,
+  md: 40rem,
+  lg: 42rem,
+);
+
+@mixin below($name) {
+  $width: map.get($breakpoints, $name);
+
+  @if not $width {
+    @error 'Неизвестный брейкпоинт `#{$name}`. Доступны: #{map.keys($breakpoints)}.';
+  }
+
+  @media (max-width: $width) {
+    @content;
+  }
+}

@@ -1,0 +1,29 @@
+@use '@/shared/styles';
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  @include styles.surface;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  overflow-wrap: anywhere;
+
+  h2 {
+    margin-block: 0.65rem 0.3rem;
+
+    a {
+      text-underline-offset: 0.16em;
+    }
+  }
+
+  p {
+    margin: 0;
+    color: var(--color-muted);
+  }
+}
